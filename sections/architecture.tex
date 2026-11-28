@@ -5,7 +5,7 @@
 The proposed architecture applies defense in depth
 to a small campus network by combining firewall
 monitoring, intrusion detection, and centralized
-security log analysis.
+security log analysis \cite{nist_logs2006}
 
 Rather than relying on a single security control,
 the proposed approach uses information from multiple
@@ -17,11 +17,11 @@ The architecture consists of three primary layers:
 
 \begin{enumerate}
     \item \textbf{Firewall:} Controls network access
-    and records allowed and blocked connections.
+    and records allowed and blocked connections \cite{nist_firewall2009}.
 
     \item \textbf{Intrusion Detection System:}
     Monitors network activity and generates alerts
-    when suspicious behavior is identified.
+    when suspicious behavior is identified \cite{nist_ids2007}
 
     \item \textbf{Log Correlation Tool:} Combines
     firewall and IDS records to identify related
