@@ -1,0 +1,49 @@
+\documentclass[runningheads]{llncs}
+
+\usepackage{graphicx}
+\usepackage{url}
+
+\begin{document}
+
+\title{Designing and Evaluating a Defense-in-Depth
+Security Architecture for a Small Campus Network}
+
+\author{Brenan Carty \and Partner Name}
+
+\institute{LaGuardia Community College\\
+MAC237 -- Group Research Project}
+
+\maketitle
+
+\IfFileExists{sections/abstract.tex}
+{\input{sections/abstract}}{}
+
+\IfFileExists{sections/introduction.tex}
+{\input{sections/introduction}}{}
+
+\IfFileExists{sections/literature_review.tex}
+{\input{sections/literature_review}}{}
+
+\input{sections/architecture}
+
+\input{sections/methodology}
+
+\input{sections/implementation}
+
+\input{sections/results}
+
+\IfFileExists{sections/discussion.tex}
+{\input{sections/discussion}}{}
+
+\IfFileExists{sections/limitations.tex}
+{\input{sections/limitations}}{}
+
+\IfFileExists{sections/conclusion.tex}
+{\input{sections/conclusion}}{}
+
+\bibliographystyle{splncs04}
+
+\IfFileExists{refs.bib}
+{\bibliography{refs}}{}
+
+\end{document}
