@@ -76,3 +76,45 @@ Additional testing with larger datasets and more
 diverse security events would be necessary to
 evaluate false positives, false negatives, and
 real-world performance.
+
+\subsection{Automated Testing}
+
+Six automated tests were conducted using Python's
+unittest framework to verify the classification logic
+and the 60-second correlation threshold.
+
+\begin{table}[htbp]
+\centering
+\caption{Automated test results}
+\label{tab:automated_tests}
+\begin{tabular}{lcc}
+\hline
+Test Scenario & Expected Risk & Result \\
+\hline
+Normal activity & Low & Pass \\
+Firewall-only alert & Medium & Pass \\
+IDS-only alert & Medium & Pass \\
+Correlated alerts & High & Pass \\
+Exactly 60 seconds & High & Pass \\
+Outside time window & Medium & Pass \\
+\hline
+\end{tabular}
+\end{table}
+
+All six automated tests passed successfully.
+The boundary tests confirmed that alerts separated
+by exactly 60 seconds were correlated, while alerts
+separated by 61 seconds were not.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]
+{screenshots/02_automated_test_results.png}
+\caption{Successful automated testing in Kali Linux.}
+\label{fig:automated_tests}
+\end{figure}
+
+These results confirm that the prototype behaves
+according to its defined classification rules.
+They do not establish real-world intrusion
+detection accuracy.
