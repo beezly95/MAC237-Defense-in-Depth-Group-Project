@@ -1,0 +1,78 @@
+\section{Experimental Results}
+
+\subsection{Program Execution}
+
+The Python log correlation tool was successfully executed
+in Kali Linux using simulated firewall and IDS logs.
+The dataset contained ten log records representing four
+unique source IP addresses.
+
+\subsection{Classification Results}
+
+Table~\ref{tab:results} presents the observed results
+from the controlled experiment.
+
+\begin{table}[htbp]
+\centering
+\caption{Experimental classification results}
+\label{tab:results}
+\begin{tabular}{lcccc}
+\hline
+Source IP & Firewall & IDS & Expected & Actual \\
+\hline
+192.168.1.10 & 0 & 0 & Low & Low \\
+192.168.1.20 & 1 & 0 & Medium & Medium \\
+192.168.1.30 & 2 & 2 & High & High \\
+192.168.1.40 & 0 & 1 & Medium & Medium \\
+\hline
+\end{tabular}
+\end{table}
+
+All four source IP addresses received the expected
+risk classification. The classification accuracy
+for this controlled dataset was therefore 100\%
+(4 out of 4 cases).
+
+\subsection{Comparison of Security Layers}
+
+The firewall independently identified suspicious
+activity from two source IP addresses. The IDS also
+identified suspicious activity from two source IP
+addresses.
+
+Combining both sources identified three unique IP
+addresses with security alerts. One source,
+192.168.1.30, received a high-priority classification
+because both security layers generated alerts within
+the defined 60-second correlation window.
+
+The remaining two suspicious sources received
+medium-priority classifications because their alerts
+were not corroborated by both security layers.
+
+\subsection{Execution Evidence}
+
+Figure~\ref{fig:execution} shows the successful
+execution of the Python tool in Kali Linux.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]
+{screenshots/01_log_correlation_results.png}
+\caption{Execution of the log correlation tool in Kali Linux.}
+\label{fig:execution}
+\end{figure}
+
+\subsection{Interpretation of Results}
+
+The experiment demonstrates that combining firewall
+and IDS alerts can provide additional context for
+prioritizing suspicious network activity.
+
+However, the dataset was small and synthetic.
+The observed classification accuracy does not
+establish effectiveness against real-world attacks.
+Additional testing with larger datasets and more
+diverse security events would be necessary to
+evaluate false positives, false negatives, and
+real-world performance.
