@@ -1,0 +1,59 @@
+\section{Proposed Security Architecture}
+
+\subsection{Architecture Overview}
+
+The proposed architecture applies defense in depth
+to a small campus network by combining firewall
+monitoring, intrusion detection, and centralized
+security log analysis.
+
+Rather than relying on a single security control,
+the proposed approach uses information from multiple
+security layers to support alert prioritization.
+
+\subsection{Security Layers}
+
+The architecture consists of three primary layers:
+
+\begin{enumerate}
+    \item \textbf{Firewall:} Controls network access
+    and records allowed and blocked connections.
+
+    \item \textbf{Intrusion Detection System:}
+    Monitors network activity and generates alerts
+    when suspicious behavior is identified.
+
+    \item \textbf{Log Correlation Tool:} Combines
+    firewall and IDS records to identify related
+    security events and assign risk levels.
+\end{enumerate}
+
+\subsection{Architecture Diagram}
+
+Figure~\ref{fig:architecture} illustrates the
+proposed security monitoring architecture and
+the flow of information between its components.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]
+{figures/architecture.pdf}
+\caption{Proposed defense-in-depth security architecture.}
+\label{fig:architecture}
+\end{figure}
+
+\subsection{Proposed Contribution}
+
+The contribution of this project is a lightweight
+Python-based prototype that combines firewall and
+IDS alerts using source IP addresses and timestamps.
+
+The approach provides three levels of alert
+prioritization without requiring additional
+software packages or expensive security platforms.
+
+The prototype demonstrates the log correlation
+component of the proposed architecture using
+simulated records rather than a fully deployed
+campus network. It does not claim to introduce
+a new log correlation algorithm.
