@@ -1,0 +1,95 @@
+\section{Implementation}
+
+\subsection{Development Environment}
+
+The proposed security tool was developed using Python 3
+and executed in a Kali Linux virtual machine hosted in
+VMware Workstation. The implementation uses Python's
+standard libraries, eliminating the need for additional
+software packages.
+
+The project source code and experimental datasets are
+maintained in a shared GitHub repository to support
+collaboration and reproducibility.
+
+\subsection{System Components}
+
+The implementation consists of three primary files:
+
+\begin{itemize}
+    \item \texttt{log\_correlator.py}: Processes security
+    logs and assigns risk classifications.
+    \item \texttt{firewall\_logs.csv}: Contains simulated
+    firewall activity, including allowed and blocked
+    connections.
+    \item \texttt{ids\_logs.csv}: Contains simulated
+    intrusion detection alerts.
+\end{itemize}
+
+\subsection{Log Processing}
+
+The program reads both CSV files using Python's built-in
+CSV library. Each record contains a timestamp, source IP
+address, and an action or alert type.
+
+Firewall records marked as BLOCK are treated as security
+alerts. IDS records containing an alert other than NONE
+are also treated as security alerts.
+
+The program groups these records by source IP address
+before performing correlation.
+
+\subsection{Alert Correlation}
+
+The correlation algorithm compares firewall and IDS
+alerts associated with the same source IP address.
+When two alerts occur within 60 seconds of each other,
+the program identifies them as correlated events.
+
+The 60-second threshold was selected as a simplified
+experimental parameter rather than an established
+optimal correlation window.
+
+\subsection{Risk Classification}
+
+The program assigns one of three risk levels:
+
+\begin{itemize}
+    \item \textbf{Low:} Neither security layer generates
+    an alert.
+    \item \textbf{Medium:} Security alerts exist, but
+    no matching firewall and IDS alerts occur within
+    the correlation window.
+    \item \textbf{High:} Both security layers generate
+    alerts associated with the same source IP address
+    within the correlation window.
+\end{itemize}
+
+These classifications provide a basic mechanism for
+prioritizing security events. A high-priority alert
+indicates correlated activity requiring investigation,
+rather than confirmation of a successful attack.
+
+\subsection{Program Execution}
+
+The program is executed from the project repository
+using the following command:
+
+\begin{verbatim}
+python3 code/log_correlator.py
+\end{verbatim}
+
+The output displays each source IP address, the number
+of firewall and IDS alerts, and the assigned risk level.
+
+\subsection{Implementation Scope}
+
+The implementation demonstrates how information from
+multiple security layers can be combined to support
+security monitoring and alert prioritization.
+
+The prototype does not actively block network traffic,
+capture live packets, or replace an operational firewall
+or intrusion detection system. Its purpose is to
+demonstrate log correlation in a controlled environment
+using synthetic security records.
