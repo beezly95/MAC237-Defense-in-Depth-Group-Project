@@ -1,1 +1,41 @@
 
+\section{Limitations}
+
+\subsection{Limitations of the Testing Environment}
+
+One limitation of this study is that the prototype was developed and evaluated in a controlled Kali Linux virtual environment rather than a live campus network. The use of a virtual environment made it possible to conduct repeatable experiments and examine the behavior of the system under predefined conditions. However, simulated firewall and intrusion detection system logs cannot fully represent the complexity and unpredictability of activity within a real network.
+
+Actual campus networks contain different devices, users, applications, and traffic patterns. These factors may produce security events that are more varied and difficult to classify than those included in the experiments. Therefore, although the prototype produced the expected classifications in the four predefined scenarios, these results do not establish that it would achieve the same performance in a real-world environment.
+
+\subsection{Limitations of the Correlation Method}
+
+The prototype uses source IP addresses and a 60-second time window to identify potentially related security events. Although these criteria provide a straightforward way to connect records from different security sources, they also introduce limitations.
+
+Two unrelated events may originate from the same IP address within the defined time window and therefore be grouped together. Similarly, related events may not be correlated if they occur outside the 60-second interval. This means that the correlation method may identify relationships that are not meaningful while failing to connect events that are part of the same security incident.
+
+The use of source IP addresses also creates challenges in environments where multiple users share an address through network address translation or where addresses change over time. Additional information, such as destination addresses, ports, protocols, and event types, could provide more context and improve the accuracy of event correlation.
+
+\subsection{Limitations of Risk Classification}
+
+Another limitation concerns the prototype's low, medium, and high-risk classification system. These categories provide a basic way to organize security events and support alert prioritization. However, the classifications depend on the rules implemented in the prototype rather than a comprehensive assessment of actual threat severity.
+
+A risk category assigned by the system should therefore be understood as an indication of potential concern rather than confirmation that an attack has occurred. Legitimate network activity may be classified as suspicious, while certain malicious activities may not receive an appropriately high classification.
+
+Further development could incorporate additional indicators, more detailed classification rules, and evaluation against a larger collection of labeled security events. This would help determine whether the risk categories accurately represent the severity of different network activities.
+
+\subsection{Limitations of the Dataset and Evaluation}
+
+The evaluation was conducted using a limited synthetic dataset containing four predefined scenarios. Although all four scenarios received their expected risk classifications and six automated tests passed successfully, this represents a relatively small testing sample.
+
+The results demonstrate that the prototype behaved as expected under the conditions for which it was tested. However, they do not provide enough evidence to establish its detection accuracy, false-positive rate, false-negative rate, or performance under heavy network traffic.
+
+A larger dataset containing a wider variety of normal and malicious network activities would provide a stronger basis for evaluating the system. Testing with real network logs would also help reveal challenges that may not appear in a controlled environment.
+
+\subsection{Scalability and Future Improvements}
+
+The prototype was intentionally designed as a lightweight proof of concept rather than a complete enterprise security monitoring platform. Its current functionality focuses on correlating simulated firewall and intrusion detection system logs and assigning basic risk categories.
+
+As network size and activity increase, additional requirements may emerge, including more efficient log processing, support for different log formats, continuous monitoring, and the ability to handle larger volumes of security events. The current implementation has not been evaluated under these conditions.
+
+Future improvements could include integrating additional security data sources, introducing more advanced correlation techniques, expanding the risk classification system, and testing the architecture with larger datasets and live network environments. These improvements would help determine the practical suitability of the proposed approach for small campus networks.
+
