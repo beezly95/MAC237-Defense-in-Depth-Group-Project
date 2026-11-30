@@ -1,1 +1,41 @@
 
+\section{Discussion}
+
+\subsection{Interpretation of Experimental Results}
+
+The experimental results demonstrate that the proposed defense-in-depth architecture can combine information from multiple security layers to support the identification and prioritization of network security events. The Python-based prototype was evaluated using four predefined scenarios, and all four received their expected risk classifications. These results indicate that the prototype was able to apply its correlation and classification rules consistently within the controlled testing environment.
+
+An important finding is that combining firewall and intrusion detection system logs provides a more organized view of network activity than examining each source independently. Firewall records provide information about traffic decisions, while intrusion detection alerts identify activity that may be suspicious. When these records are examined together, related events can be grouped to provide additional context for understanding network activity.
+
+The results also demonstrate that a relatively simple correlation mechanism can provide a useful starting point for organizing security alerts. By comparing source IP addresses and timestamps, the prototype identifies events that may be related and assigns them to risk categories. This helps transform separate log entries into grouped security information that can be reviewed more easily.
+
+\subsection{Effectiveness of Log Correlation}
+
+Log correlation is an important part of the proposed architecture because it connects information collected by different security mechanisms. Without correlation, firewall and intrusion detection records may remain separated, requiring administrators to compare them manually.
+
+The prototype uses a shared source IP address and a 60-second time window as the main correlation criteria. This approach provides a straightforward method for identifying events that occur close together and originate from the same source. The experimental results indicate that the implemented correlation rules behaved as expected across the predefined test scenarios.
+
+The six automated tests that passed successfully provide additional evidence that the prototype performed according to its implemented requirements. These tests included verification of the correlation time threshold, which is important because events occurring outside the defined interval should not automatically be treated as related under the same rule.
+
+Although this method is relatively simple, it demonstrates how rule-based correlation can organize security information without requiring a complex monitoring platform. However, shared IP addresses and timestamps alone cannot establish that two events are part of the same attack. They provide indicators of a possible relationship that still require careful interpretation.
+
+\subsection{Implications for Small Campus Networks}
+
+The findings are relevant to small campus networks, where limited budgets and technical resources can make security monitoring difficult. Institutions may rely on several independent security tools but lack the infrastructure or personnel needed to analyze all their alerts continuously.
+
+The proposed architecture offers a lightweight approach to bringing firewall and intrusion detection information together. Rather than replacing existing security mechanisms, the prototype demonstrates how their outputs can be combined to provide a more organized view of network activity.
+
+The low, medium, and high-risk classifications also provide a basic method of alert prioritization. By organizing correlated events according to their assigned risk levels, the system can help administrators identify which groups of activity may deserve closer examination. This could be useful in environments where security personnel need to manage multiple alerts with limited time and resources.
+
+The prototype was developed using Python and evaluated in a controlled Kali Linux virtual environment. This demonstrates that the proposed approach can be implemented using relatively accessible technologies. However, additional evaluation would be necessary before determining how effectively it would operate in an actual campus network.
+
+\subsection{Comparison with Existing Security Approaches}
+
+Traditional firewalls and intrusion detection systems provide important but different security functions. Firewalls enforce network traffic policies, while intrusion detection systems identify activity that may indicate suspicious behavior. Both technologies contribute to network protection, but their individual outputs may not provide a complete understanding of related security events.
+
+The proposed architecture builds on these existing technologies by introducing a centralized correlation layer. Instead of treating each alert as an independent event, the prototype examines information from both sources using shared characteristics. This provides an additional level of analysis without requiring the replacement of existing security infrastructure.
+
+Compared with more advanced security monitoring platforms, the proposed prototype uses a simpler rule-based approach. This makes its implementation easier to understand and provides a practical foundation for demonstrating event correlation in a small environment. However, it does not offer the full analytical capabilities of advanced security information and event management systems.
+
+Overall, the results support the potential value of combining information from multiple security layers. They demonstrate that even a lightweight implementation can organize related security events and support basic alert prioritization. Further evaluation is required to determine how well this approach performs with larger datasets and real network traffic.
+
