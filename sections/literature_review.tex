@@ -3,7 +3,7 @@
 
 \subsection{Firewall Technologies}
 
-Firewalls are one of the fundamental components of network security. They monitor and control incoming and outgoing network traffic according to predefined security rules. According to Scarfone and Hoffman (2009), firewalls help organizations enforce network security policies by controlling which types of traffic are permitted between networks. Different firewall technologies provide different levels of protection, including packet filtering, stateful inspection, and application-level filtering.
+Firewalls are one of the fundamental components of network security. They monitor and control incoming and outgoing network traffic according to predefined security rules. According to Scarfone and Hoffman~\cite{nist_firewall2009}, firewalls help organizations enforce network security policies by controlling which types of traffic are permitted between networks. Different firewall technologies provide different levels of protection, including packet filtering, stateful inspection, and application-level filtering.
 
 Although firewalls provide an important layer of protection, they cannot identify every type of malicious activity. Their primary function is to enforce traffic rules rather than understand the complete context of network behavior. For example, a connection may be permitted because it follows the established firewall policy, even though the activity associated with that connection may be suspicious. Firewall logs therefore provide useful information about network traffic, but they may not be sufficient to identify more complex security incidents independently.
 
@@ -11,7 +11,7 @@ For small campus networks, firewall monitoring is particularly important because
 
 \subsection{Intrusion Detection Systems}
 
-Intrusion Detection Systems (IDS) are designed to monitor network or system activity and identify behavior that may indicate a security threat. Scarfone and Mell (2007) explain that intrusion detection and prevention technologies can be deployed in different forms, including network-based and host-based systems. These technologies examine activity for signs of suspicious behavior and generate alerts that can be reviewed by security administrators.
+Intrusion Detection Systems (IDS) are designed to monitor network or system activity and identify behavior that may indicate a security threat. Scarfone and Mell~\cite{nist_ids2007} explain that intrusion detection and prevention technologies can be deployed in different forms, including network-based and host-based systems. These technologies examine activity for signs of suspicious behavior and generate alerts that can be reviewed by security administrators.
 
 Network-based intrusion detection systems monitor network traffic and identify patterns that may indicate activities such as scanning, unauthorized access attempts, or other suspicious behavior. Unlike a traditional firewall, which primarily controls traffic according to predefined rules, an IDS focuses on identifying potentially malicious activity. This allows the two technologies to provide different but complementary security information.
 
@@ -21,7 +21,7 @@ These limitations demonstrate why intrusion detection should not be treated as a
 
 \subsection{Defense-in-Depth Security Architecture}
 
-Defense-in-depth is a cybersecurity strategy that uses multiple layers of security controls rather than relying on a single protective mechanism. The National Institute of Standards and Technology (NIST) describes defense-in-depth as an approach that integrates people, technology, and operational capabilities to establish multiple security barriers.
+Defense-in-depth is a cybersecurity strategy that uses multiple layers of security controls rather than relying on a single protective mechanism~\cite{saltzer1975protection}. The National Institute of Standards and Technology (NIST) describes defense-in-depth as an approach that integrates people, technology, and operational capabilities to establish multiple security barriers~\cite{jointtaskforce2020controls}.
 
 The purpose of this approach is to reduce dependence on any individual security mechanism. If one layer fails to identify suspicious activity, another layer may provide additional information or detect the activity from a different perspective. In network environments, firewalls and intrusion detection systems can serve as complementary layers because they monitor different aspects of network activity.
 
@@ -29,13 +29,15 @@ Applying defense-in-depth to smaller campus networks can provide a structured wa
 
 For this project, the proposed architecture combines firewall monitoring, intrusion detection, and centralized log correlation. Each component contributes information that can be examined alongside the output of the other components. This approach provides the foundation for identifying related security events and organizing them according to their potential level of risk.
 
+A complementary approach is zero trust, which rejects implicit trust based solely on network location. NIST and CISA describe architectural principles and maturity guidance for adopting this model~\cite{nist_zerotrust2020,cisa2023zerotrust}. The proposed prototype does not implement zero-trust access decisions.
+
 \subsection{Centralized Logging and Security Event Correlation}
 
-Centralized logging involves collecting security records from multiple systems in one location so that they can be examined together. Security Information and Event Management (SIEM) technologies use this approach to collect, organize, and analyze information from different security sources.
+Centralized logging involves collecting security records from multiple systems in one location so that they can be examined together. Security Information and Event Management (SIEM) technologies use this approach to collect, organize, and analyze information from different security sources~\cite{nist_logs2006,cis2021controls}.
 
-Scarfone and Mell (2007) describe how security management technologies can correlate information from different logs by comparing shared characteristics, including IP addresses and timestamps. This process helps identify relationships between events that might otherwise appear unrelated when examined separately.
+Scarfone and Mell~\cite{nist_ids2007} describe how security management technologies can correlate information from different logs by comparing shared characteristics, including IP addresses and timestamps. This process helps identify relationships between events that might otherwise appear unrelated when examined separately.
 
-Research by Kotenko, Gaifulina, and Zelichenok (2022) provides a systematic review of security event correlation methods. Their study examines 127 publications and identifies different approaches for connecting security events, including similarity-based methods, attack-sequence analysis, and other correlation techniques. The review demonstrates the importance of identifying relationships between security alerts to improve the understanding of potential multi-stage attacks.
+Research by Kotenko, Gaifulina, and Zelichenok~\cite{kotenko2022} provides a systematic review of security event correlation methods. Their study examines 127 publications and identifies different approaches for connecting security events, including similarity-based methods, attack-sequence analysis, and other correlation techniques. The review demonstrates the importance of identifying relationships between security alerts to improve the understanding of potential multi-stage attacks.
 
 Although advanced correlation systems can use complex algorithms and large datasets, simpler rule-based approaches can also be useful in smaller environments. For example, events can be grouped according to shared source IP addresses and their occurrence within a defined time interval. This makes it possible to identify potentially related activity without requiring a large-scale commercial monitoring platform.
 
