@@ -1,1 +1,25 @@
 
+\section{Conclusion}
+
+\subsection{Summary of the Research}
+
+This research examined how a defense-in-depth security architecture can support network security monitoring and alert prioritization within small campus networks. The study focused on combining information from firewall monitoring and intrusion detection systems through a centralized log correlation process. The purpose was to demonstrate how security events recorded by separate mechanisms could be examined together to provide additional context about potentially suspicious network activity.
+
+To explore this approach, a lightweight Python-based prototype was developed and evaluated in a controlled Kali Linux virtual environment. The prototype processed simulated firewall and intrusion detection system logs, comparing events based on shared source IP addresses and a 60-second time window. Based on the identified relationships, the system assigned activity to low, medium, and high-risk categories.
+
+\subsection{Summary of Findings}
+
+The experimental evaluation demonstrated that the prototype produced the expected risk classifications across all four predefined scenarios. In addition, all six automated tests passed successfully, including tests examining the correlation time threshold.
+
+These findings demonstrate that the implemented correlation rules functioned as intended under the controlled testing conditions. Combining firewall and intrusion detection information also provided a more organized representation of security events than examining individual records independently.
+
+Although the results support the functionality of the proposed prototype, they do not establish its effectiveness against real-world cybersecurity threats. The use of a small synthetic dataset limits the conclusions that can be drawn about detection accuracy and performance in operational networks.
+
+\subsection{Future Research}
+
+Future research could expand the proposed architecture by evaluating it with larger and more diverse datasets, including real network traffic from controlled environments. Additional security information, such as destination addresses, network ports, protocols, and event types, could also be incorporated to improve the context available during event correlation.
+
+Further improvements could include real-time log collection, more advanced correlation methods, and an expanded risk classification system. Evaluating the architecture under different network conditions would also help determine its scalability and practical usefulness for small campus environments.
+
+Overall, this research provides a foundation for understanding how information from multiple security layers can be combined through a lightweight log correlation approach. While additional testing is necessary, the project demonstrates the potential of a simplified defense-in-depth monitoring architecture to support the organization and prioritization of network security events.
+
