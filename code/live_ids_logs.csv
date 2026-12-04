@@ -1,0 +1,2 @@
+timestamp,source_ip,alert
+2026-12-03T21:33:27.912582,192.168.172.128,ET INFO Possible Kali Linux hostname in DHCP Request Packet
