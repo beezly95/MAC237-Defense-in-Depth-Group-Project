@@ -1,0 +1,5 @@
+Dec 03 21:41:42 kali sshd-session[387405]: Invalid user mac237test from 192.168.172.129 port 49444
+Dec 03 21:41:55 kali sshd-session[387405]: Failed password for invalid user mac237test from 192.168.172.129 port 49444 ssh2
+Dec 03 21:42:06 kali sshd-session[387405]: Failed password for invalid user mac237test from 192.168.172.129 port 49444 ssh2
+Dec 03 21:42:40 kali sshd-session[387405]: Failed password for invalid user mac237test from 192.168.172.129 port 49444 ssh2
+Dec 03 21:42:41 kali sshd-session[387405]: Connection closed by invalid user mac237test 192.168.172.129 port 49444 [preauth]
