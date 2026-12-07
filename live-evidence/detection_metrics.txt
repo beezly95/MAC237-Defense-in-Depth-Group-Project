@@ -1,0 +1,19 @@
+MAC237 - Live Detection Evaluation
+
+Evaluation unit: unique source IP address
+HIGH classification threshold
+
+Attack sources evaluated: 1
+Attack sources classified HIGH: 0
+Attack sources missed at HIGH threshold: 1
+Attack sources classified MEDIUM: 1
+
+Observed benign sources: 1
+Benign sources classified HIGH: 0
+Benign sources classified MEDIUM: 1
+
+The benign alert was informational DHCP activity.
+Firewall LOG records represent observed traffic,
+not blocked connections.
+
+The small experimental sample limits generalization.
