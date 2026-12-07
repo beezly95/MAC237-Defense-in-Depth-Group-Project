@@ -3,53 +3,159 @@
 
 \subsection{Firewall Technologies}
 
-Firewalls are one of the fundamental components of network security. They monitor and control incoming and outgoing network traffic according to predefined security rules. According to Scarfone and Hoffman~\cite{nist_firewall2009}, firewalls help organizations enforce network security policies by controlling which types of traffic are permitted between networks. Different firewall technologies provide different levels of protection, including packet filtering, stateful inspection, and application-level filtering.
+Firewalls are one of the fundamental components of network security.
+They monitor and control incoming and outgoing network traffic according
+to predefined security rules. According to Scarfone and Hoffman~\cite{nist_firewall2009},
+firewalls help organizations enforce network security policies by controlling 
+which types of traffic are permitted between networks. Different firewall 
+technologies provide different levels of protection, including packet filtering, 
+stateful inspection, and application-level filtering.
 
-Although firewalls provide an important layer of protection, they cannot identify every type of malicious activity. Their primary function is to enforce traffic rules rather than understand the complete context of network behavior. For example, a connection may be permitted because it follows the established firewall policy, even though the activity associated with that connection may be suspicious. Firewall logs therefore provide useful information about network traffic, but they may not be sufficient to identify more complex security incidents independently.
+Although firewalls provide an important layer of protection, they cannot identify 
+every type of malicious activity. Their primary function is to enforce traffic rules
+rather than understand the complete context of network behavior. For example, a 
+connection may be permitted because it follows the established firewall policy, even 
+though the activity associated with that connection may be suspicious. Firewall logs 
+therefore provide useful information about network traffic, but they may not be sufficient
+to identify more complex security incidents independently.
 
-For small campus networks, firewall monitoring is particularly important because it provides visibility into network connections and traffic activity. However, firewall information becomes more useful when it can be examined alongside information from other security mechanisms. This supports the need for a layered security architecture in which firewall monitoring works together with additional detection technologies.
+For small campus networks, firewall monitoring is particularly important because it provides
+visibility into network connections and traffic activity. However, firewall information
+becomes more useful when it can be examined alongside information from other security mechanisms.
+This supports the need for a layered security architecture in which firewall monitoring works 
+together with additional detection technologies.
 
 \subsection{Intrusion Detection Systems}
 
-Intrusion Detection Systems (IDS) are designed to monitor network or system activity and identify behavior that may indicate a security threat. Scarfone and Mell~\cite{nist_ids2007} explain that intrusion detection and prevention technologies can be deployed in different forms, including network-based and host-based systems. These technologies examine activity for signs of suspicious behavior and generate alerts that can be reviewed by security administrators.
+Intrusion Detection Systems (IDS) are designed to monitor network or system activity and identify
+behavior that may indicate a security threat. Scarfone and Mell~\cite{nist_ids2007} explain that 
+intrusion detection and prevention technologies can be deployed in different forms, including 
+network-based and host-based systems. These technologies examine activity for signs of suspicious 
+behavior and generate alerts that can be reviewed by security administrators.
 
-Network-based intrusion detection systems monitor network traffic and identify patterns that may indicate activities such as scanning, unauthorized access attempts, or other suspicious behavior. Unlike a traditional firewall, which primarily controls traffic according to predefined rules, an IDS focuses on identifying potentially malicious activity. This allows the two technologies to provide different but complementary security information.
+Network-based intrusion detection systems monitor network traffic and identify patterns that may
+indicate activities such as scanning, unauthorized access attempts, or other suspicious behavior. 
+Unlike a traditional firewall, which primarily controls traffic according to predefined rules, an 
+IDS focuses on identifying potentially malicious activity. This allows the two technologies to 
+provide different but complementary security information.
 
-However, intrusion detection systems also have limitations. Their effectiveness depends on the quality of their detection rules, signatures, monitoring coverage, and configuration. They may generate false positives, which occur when legitimate activity is incorrectly identified as suspicious. They may also fail to identify activity that does not match their existing detection capabilities.
+However, intrusion detection systems also have limitations. Their effectiveness depends on the 
+quality of their detection rules, signatures, monitoring coverage, and configuration. They may 
+generate false positives, which occur when legitimate activity is incorrectly identified as suspicious.
+They may also fail to identify activity that does not match their existing detection capabilities.
 
-These limitations demonstrate why intrusion detection should not be treated as a complete security solution on its own. Combining IDS alerts with firewall records can provide additional context and help security administrators understand network activity more effectively.
+These limitations demonstrate why intrusion detection should not be treated as a complete security 
+solution on its own. Combining IDS alerts with firewall records can provide additional context and
+help security administrators understand network activity more effectively.
 
 \subsection{Defense-in-Depth Security Architecture}
 
-Defense-in-depth is a cybersecurity strategy that uses multiple layers of security controls rather than relying on a single protective mechanism~\cite{saltzer1975protection}. The National Institute of Standards and Technology (NIST) describes defense-in-depth as an approach that integrates people, technology, and operational capabilities to establish multiple security barriers~\cite{jointtaskforce2020controls}.
+Defense-in-depth is a cybersecurity strategy that uses multiple layers of security controls
+rather than relying on a single protective mechanism~\cite{saltzer1975protection}. The National 
+Institute of Standards and Technology (NIST) describes defense-in-depth as an approach that integrates
+people, technology, and operational capabilities to establish multiple security barriers~\cite{jointtaskforce2020controls}.
 
-The purpose of this approach is to reduce dependence on any individual security mechanism. If one layer fails to identify suspicious activity, another layer may provide additional information or detect the activity from a different perspective. In network environments, firewalls and intrusion detection systems can serve as complementary layers because they monitor different aspects of network activity.
+The purpose of this approach is to reduce dependence on any individual security mechanism. If one
+layer fails to identify suspicious activity, another layer may provide additional information or 
+detect the activity from a different perspective. In network environments, firewalls and intrusion 
+detection systems can serve as complementary layers because they monitor different aspects of network activity.
 
-Applying defense-in-depth to smaller campus networks can provide a structured way to organize existing security mechanisms. Instead of replacing established technologies, a layered architecture allows information from multiple security components to be brought together. This can improve the visibility available to administrators while making better use of existing security resources.
+Applying defense-in-depth to smaller campus networks can provide a structured way to organize existing
+security mechanisms. Instead of replacing established technologies, a layered architecture allows information
+from multiple security components to be brought together. This can improve the visibility available to 
+administrators while making better use of existing security resources.
 
-For this project, the proposed architecture combines firewall monitoring, intrusion detection, and centralized log correlation. Each component contributes information that can be examined alongside the output of the other components. This approach provides the foundation for identifying related security events and organizing them according to their potential level of risk.
+For this project, the proposed architecture combines firewall monitoring, intrusion detection, and 
+centralized log correlation. Each component contributes information that can be examined alongside 
+the output of the other components. This approach provides the foundation for identifying related 
+security events and organizing them according to their potential level of risk.
 
-A complementary approach is zero trust, which rejects implicit trust based solely on network location. NIST and CISA describe architectural principles and maturity guidance for adopting this model~\cite{nist_zerotrust2020,cisa2023zerotrust}. The proposed prototype does not implement zero-trust access decisions.
+A complementary approach is zero trust, which rejects implicit trust based solely on network location.
+NIST and CISA describe architectural principles and maturity guidance for adopting this model~\cite
+{nist_zerotrust2020,cisa2023zerotrust}. The proposed prototype does not implement zero-trust access decisions.
 
 \subsection{Centralized Logging and Security Event Correlation}
 
-Centralized logging involves collecting security records from multiple systems in one location so that they can be examined together. Security Information and Event Management (SIEM) technologies use this approach to collect, organize, and analyze information from different security sources~\cite{nist_logs2006,cis2021controls}.
+Centralized logging involves collecting security records from multiple systems in one location
+so that they can be examined together. Security Information and Event Management (SIEM) technologies
+use this approach to collect, organize, and analyze information from different security 
+sources~\cite{nist_logs2006,cis2021controls}.
 
-Scarfone and Mell~\cite{nist_ids2007} describe how security management technologies can correlate information from different logs by comparing shared characteristics, including IP addresses and timestamps. This process helps identify relationships between events that might otherwise appear unrelated when examined separately.
+Scarfone and Mell~\cite{nist_ids2007} describe how security management technologies can 
+correlate information from different logs by comparing shared characteristics, including 
+IP addresses and timestamps. This process helps identify relationships between events that 
+might otherwise appear unrelated when examined separately.
 
-Research by Kotenko, Gaifulina, and Zelichenok~\cite{kotenko2022} provides a systematic review of security event correlation methods. Their study examines 127 publications and identifies different approaches for connecting security events, including similarity-based methods, attack-sequence analysis, and other correlation techniques. The review demonstrates the importance of identifying relationships between security alerts to improve the understanding of potential multi-stage attacks.
+Research by Kotenko, Gaifulina, and Zelichenok~\cite{kotenko2022} provides a systematic review
+of security event correlation methods. Their study examines 127 publications and identifies different
+approaches for connecting security events, including similarity-based methods, attack-sequence 
+analysis, and other correlation techniques. The review demonstrates the importance of identifying
+relationships between security alerts to improve the understanding of potential multi-stage attacks.
 
-Although advanced correlation systems can use complex algorithms and large datasets, simpler rule-based approaches can also be useful in smaller environments. For example, events can be grouped according to shared source IP addresses and their occurrence within a defined time interval. This makes it possible to identify potentially related activity without requiring a large-scale commercial monitoring platform.
+Although advanced correlation systems can use complex algorithms and large datasets, simpler rule-based
+approaches can also be useful in smaller environments. For example, events can be grouped according to
+shared source IP addresses and their occurrence within a defined time interval. This makes it possible
+to identify potentially related activity without requiring a large-scale commercial monitoring platform.
 
-In this project, centralized log correlation is implemented through a lightweight Python-based prototype. The prototype examines simulated firewall and intrusion detection system logs, identifies events that share the same source IP address within a 60-second time window, and classifies the resulting activity into low, medium, and high-risk categories. This provides a practical example of how information from multiple security layers can be combined to support alert prioritization.
+In this project, centralized log correlation is implemented through a lightweight Python-based prototype.
+The prototype examines simulated firewall and intrusion detection system logs, identifies events
+that share the same source IP address within a 60-second time window, and classifies the resulting 
+activity into low, medium, and high-risk categories. This provides a practical example of how information
+from multiple security layers can be combined to support alert prioritization.
+
+\subsection{Alert Correlation Platforms and Related Research}
+
+Modern security monitoring platforms often combine
+centralized log management with automated alert
+correlation. Open-source platforms such as Wazuh
+provide log aggregation, security monitoring, file
+integrity monitoring, and correlation capabilities
+across multiple data sources. These systems are
+designed to assist administrators by grouping related
+security information and highlighting potentially
+important activity.
+
+Research on alert correlation has proposed a variety
+of approaches for connecting related security events.
+Kotenko et al.~\cite{kotenko2022} describe similarity-
+based methods, attack-sequence analysis, and other
+correlation techniques intended to improve security
+analysis. These approaches often target large-scale
+security environments and may require substantial
+computational resources or complex data processing.
+
+The approach proposed in this project differs from
+enterprise SIEM and security orchestration platforms
+because it focuses on a lightweight educational
+prototype. Rather than implementing advanced
+correlation algorithms, the prototype uses a rule-
+based approach that compares source IP addresses and
+timestamps within a configurable correlation window.
+Although simpler than enterprise platforms such as
+Wazuh, the implementation demonstrates the core
+principles of multi-source event correlation and
+security alert prioritization.
 
 \subsection{Research Gap}
 
-The reviewed literature establishes the importance of firewalls, intrusion detection systems, defense-in-depth architectures, and centralized security event correlation. Each technology contributes to network protection, but examining the output of individual security systems separately can make it difficult to recognize relationships between related events.
+The reviewed literature establishes the importance of firewalls, intrusion detection systems,
+defense-in-depth architectures, and centralized security event correlation. Each technology
+contributes to network protection, but examining the output of individual security systems
+separately can make it difficult to recognize relationships between related events.
 
-Research on security event correlation includes advanced approaches designed to analyze large volumes of information and identify complex attack sequences. However, smaller environments may have limited technical resources and may not require the complexity of large-scale security management platforms.
+Research on security event correlation includes advanced approaches designed to analyze large
+volumes of information and identify complex attack sequences. However, smaller environments 
+may have limited technical resources and may not require the complexity of large-scale security management platforms.
 
-This project addresses this practical consideration by developing a lightweight approach that combines simulated firewall and intrusion detection logs through centralized correlation. Rather than introducing a complex detection algorithm, the prototype uses shared source IP addresses and a 60-second time window to identify related events and assign risk categories.
+This project addresses this practical consideration by developing a lightweight approach that 
+combines simulated firewall and intrusion detection logs through centralized correlation. 
+Rather than introducing a complex detection algorithm, the prototype uses shared source IP
+addresses and a 60-second time window to identify related events and assign risk categories.
 
-The project evaluates this approach in a controlled Kali Linux virtual environment using four predefined scenarios and automated tests. Its purpose is to demonstrate how a simple correlation mechanism can organize security events and support alert prioritization. The evaluation is limited to the simulated environment and does not establish real-world detection effectiveness. Nevertheless, it provides a foundation for further research using larger datasets and live network environments.
+The project evaluates this approach in a controlled Kali Linux virtual environment using
+four predefined scenarios and automated tests. Its purpose is to demonstrate how a simple
+correlation mechanism can organize security events and support alert prioritization. The 
+evaluation is limited to the simulated environment and does not establish real-world
+detection effectiveness. Nevertheless, it provides a foundation for further research
+using larger datasets and live network environments.
 
