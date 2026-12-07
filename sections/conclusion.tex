@@ -18,17 +18,23 @@ low, medium, and high-risk categories.
 
 \subsection{Summary of Findings}
 
-The experimental evaluation demonstrated that the prototype produced the expected risk 
-classifications across all four predefined scenarios. In addition, all six automated tests passed
-successfully, including tests examining the correlation time threshold.
+The experimental evaluation consisted of both a simulated validation phase and a live-data 
+validation phase. During the simulated evaluation, the prototype produced the expected risk
+classifications across all four predefined scenarios. In addition, all six automated tests 
+passed successfully, including tests examining the 60-second correlation threshold. 
 
-These findings demonstrate that the implemented correlation rules functioned as intended under
-the controlled testing conditions. Combining firewall and intrusion detection information also
-provided a more organized representation of security events than examining individual records independently.
+The live evaluation generated 1,007 firewall log entries, one Suricata alert, and three failed
+SSH authentication attempts within an isolated virtual laboratory environment. The live 
+correlator assigned two medium-risk classifications and no high-risk classifications because
+no IDS alert corresponding to the observed SSH activity was generated within the correlation window. 
 
-Although the results support the functionality of the proposed prototype, they do not establish its 
-effectiveness against real-world cybersecurity threats. The use of a small synthetic dataset limits 
-the conclusions that can be drawn about detection accuracy and performance in operational networks.
+These findings demonstrate that the implemented correlation rules functioned as intended under both 
+simulated and live testing conditions. The results also highlight that successful correlation depends
+on the quality and coverage of the underlying security monitoring systems. Correlation cannot establish
+a relationship between events when the necessary alerts are not present in the available security data. 
+Although the results support the functionality of the proposed prototype, they do not establish its effectiveness 
+against real-world cybersecurity threats. Additional testing with larger datasets, different network 
+conditions, and more diverse attack scenarios would be necessary to evaluate operational performance.
 
 \subsection{Future Research}
 
