@@ -26,8 +26,7 @@ Further development could incorporate additional indicators, more detailed class
 Technical security testing guidance emphasizes the benefits and limitations of different assessment techniques~\cite{nist_testing2008}.
 
 \subsection{Limitations of the Dataset and Evaluation}
-
-The evaluation was conducted using a limited synthetic dataset containing four predefined scenarios. Although all four scenarios received their expected risk classifications and six automated tests passed successfully, this represents a relatively small testing sample.
+The evaluation included both a synthetic validation dataset and a limited live-data experiment conducted within an isolated virtual laboratory environment. The synthetic dataset contained four predefined scenarios, while the live validation generated 1,007 firewall log entries, one IDS alert, and three failed SSH authentication attempts. Although the simulated scenarios received their expected classifications and the automated tests passed successfully, the overall evaluation remains limited in size and scope. Additional datasets, security events, and testing conditions would be necessary to establish detection accuracy, false- positive rates, false-negative rates, and operational performance.
 
 The results demonstrate that the prototype behaved as expected under the conditions for which it was tested. However, they do not provide enough evidence to establish its detection accuracy, false-positive rate, false-negative rate, or performance under heavy network traffic.
 
@@ -38,6 +37,8 @@ A larger dataset containing a wider variety of normal and malicious network acti
 The prototype was intentionally designed as a lightweight proof of concept rather than a complete enterprise security monitoring platform. Its current functionality focuses on correlating simulated firewall and intrusion detection system logs and assigning basic risk categories.
 
 As network size and activity increase, additional requirements may emerge, including more efficient log processing, support for different log formats, continuous monitoring, and the ability to handle larger volumes of security events. The current implementation has not been evaluated under these conditions.
+
+Additional future work includes evaluating the effect of different correlation-window durations, such as 30-second, 60-second, 120-second, and 300-second intervals, and examining environments that use network address translation (NAT). These conditions may influence the ability of source-IP- based correlation methods to distinguish unrelated activity from truly related security events.
 
 Future improvements could include integrating additional security data sources, introducing more advanced correlation techniques, expanding the risk classification system, and testing the architecture with larger datasets and live network environments. These improvements would help determine the practical suitability of the proposed approach for small campus networks.
 
