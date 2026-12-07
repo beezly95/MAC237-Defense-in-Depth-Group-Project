@@ -1,0 +1,13 @@
+HYDRA LIVE EXPERIMENT
+Correlation window: 60 seconds
+=======================================================
+MAC237 - Defense-in-Depth Security Tool
+=======================================================
+
+Source IP: 192.168.172.129
+Firewall alerts: 2
+IDS alerts: 0
+Risk level: MEDIUM - Uncorrelated security alerts
+
+Analysis complete.
+=======================================================
