@@ -68,11 +68,10 @@ High-risk classifications & 0 \\ Medium-risk classifications & 2 \\
 \end{tabular} 
 \end{table} 
 
-The live correlator analyzed two observed source IP addresses. One source 
-generated firewall log activity without a corresponding IDS alert, while 
-another source generated an IDS alert without a corresponding firewall event. 
-As a result, both sources received medium-risk classifications. 
-
+The live correlator analyzed activity from two observed source IP addresses. 
+The collected firewall and IDS records did not produce a correlated event pair 
+within the defined 60-second correlation window. As a result, both observed sources 
+received medium-risk classifications rather than high-risk classifications.
 
 \begin{figure}[htbp] 
 \centering 
