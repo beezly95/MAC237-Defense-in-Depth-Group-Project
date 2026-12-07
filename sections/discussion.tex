@@ -97,13 +97,13 @@ algorithm but also on the availability of relevant security alerts. Although fir
 failed SSH authentication attempts were observed, the IDS did not generate a corresponding SSH-related 
 alert that could be correlated within the defined time window.
 
-The only Suricata alert observed duringtesting was associated with DHCP hostname
+The only Suricata alert observed during testing was associated with DHCP hostname
 activity rather than the recorded SSH authentication failures.
 As a result, no high-risk correlated events were generated during the live evaluation.
 
 These findings illustrate an important limitation of event-correlation systems. Correlation 
-can only identify relationshipsthat exist within the available security data. If suspicious 
+can only identify relationships that exist within the available security data. If suspicious 
 activity is not detected by one of the monitored security layers, correlation alone cannot 
 reconstruct the missing evidence. This observation reinforces the importance of IDS rule selection, 
-tuning, and coverage within a defense-in- depth architecture.
+tuning, and coverage within a defense-in-depth architecture.
 
