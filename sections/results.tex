@@ -1,120 +1,101 @@
-\section{Experimental Results}
+\section{Experimental Results} 
 
-\subsection{Program Execution}
+\subsection{Simulated Validation Results} 
 
-The Python log correlation tool was successfully executed
-in Kali Linux using simulated firewall and IDS logs.
-The dataset contained ten log records representing four
-unique source IP addresses.
+The initial evaluation used simulated firewall and IDS datasets to validate the correlation logic under controlled conditions. The dataset contained ten log records representing four unique source IP addresses. 
 
-\subsection{Classification Results}
+Table~\ref{tab:sim_results} presents the observed results from the simulated experiment. 
 
-Table~\ref{tab:results} presents the observed results
-from the controlled experiment.
+\begin{table}[htbp] 
+\centering 
+\caption{Simulated classification results} 
+\label{tab:sim_results} 
+\begin{tabular}{lcccc} 
+\hline 
+Source IP & Firewall & IDS & Expected & Actual \\ 
+\hline 
+192.168.1.10 & 0 & 0 & Low & Low \\ 
+192.168.1.20 & 1 & 0 & Medium & Medium \\ 
+192.168.1.30 & 2 & 2 & High & High \\ 
+192.168.1.40 & 0 & 1 & Medium & Medium \\ 
+\hline \end{tabular} 
+\end{table} 
 
-\begin{table}[htbp]
-\centering
-\caption{Experimental classification results}
-\label{tab:results}
-\begin{tabular}{lcccc}
-\hline
-Source IP & Firewall & IDS & Expected & Actual \\
-\hline
-192.168.1.10 & 0 & 0 & Low & Low \\
-192.168.1.20 & 1 & 0 & Medium & Medium \\
-192.168.1.30 & 2 & 2 & High & High \\
-192.168.1.40 & 0 & 1 & Medium & Medium \\
-\hline
-\end{tabular}
-\end{table}
+All four source IP addresses received the expected risk classification. Classification accuracy for the controlled dataset was therefore 100\% (4 out of 4 cases). 
+\subsection{Automated Testing} Six automated tests were conducted using Python's unittest framework to verify the classification logic and the 60-second correlation threshold. 
+\begin{table}[htbp] 
+\centering 
+\caption{Automated test results} 
+\label{tab:automated_tests} 
+\begin{tabular}{lcc} 
+\hline 
+Test Scenario & Expected Risk & Result \\ 
+\hline Normal activity & Low & Pass \\ 
+Firewall-only alert & Medium & Pass \\ 
+IDS-only alert & Medium & Pass \\ 
+Correlated alerts & High & Pass \\ 
+Exactly 60 seconds & High & Pass \\ 
+Outside time window & Medium & Pass \\ 
+\hline 
+\end{tabular} 
+\end{table} 
 
-All four source IP addresses received the expected
-risk classification. The classification accuracy
-for this controlled dataset was therefore 100\%
-(4 out of 4 cases).
+All six automated tests passed successfully. Boundary testing confirmed that alerts separated by exactly 60 seconds were correlated, while alerts separated by 61 seconds were not. 
 
-\subsection{Comparison of Security Layers}
+\begin{figure}[htbp] 
+\centering 
+\includegraphics[width=\textwidth] {screenshots/02_automated_test_results.png} 
+\caption{Successful automated testing in Kali Linux.} 
+\label{fig:automated_tests} \end{figure} 
 
-The firewall independently identified suspicious
-activity from two source IP addresses. The IDS also
-identified suspicious activity from two source IP
-addresses.
+\subsection{Live Experimental Results} 
 
-Combining both sources identified three unique IP
-addresses with security alerts. One source,
-192.168.1.30, received a high-priority classification
-because both security layers generated alerts within
-the defined 60-second correlation window.
+A second evaluation was performed using real security data collected from an isolated virtual laboratory environment. Firewall activity was recorded using iptables LOG rules, Suricata monitored network traffic, Nmap generated network scanning activity, and failed SSH authentication attempts were recorded on the target system. 
 
-The remaining two suspicious sources received
-medium-priority classifications because their alerts
-were not corroborated by both security layers.
+The live experiment produced 1,007 firewall log entries, one Suricata alert, and three failed SSH authentication attempts. 
 
-\subsection{Execution Evidence}
+\begin{table}[htbp] 
+\centering 
+\caption{Live experimental results} 
+\label{tab:live_results} \begin{tabular}{lc} 
+\hline 
+Metric & Value \\ 
+\hline Firewall log entries & 1007 \\ 
+Suricata alerts & 1 \\ 
+Failed SSH authentications & 3 \\ 
+High-risk classifications & 0 \\ Medium-risk classifications & 2 \\ 
+\hline 
+\end{tabular} 
+\end{table} 
 
-Figure~\ref{fig:execution} shows the successful
-execution of the Python tool in Kali Linux.
+The live correlator analyzed activity from two observed source IP addresses. 
+The collected firewall and IDS records did not produce a correlated event pair 
+within the defined 60-second correlation window. As a result, both observed sources 
+received medium-risk classifications rather than high-risk classifications.
 
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]
-{screenshots/01_log_correlation_results.png}
-\caption{Execution of the log correlation tool in Kali Linux.}
-\label{fig:execution}
-\end{figure}
+\begin{figure}[htbp] 
+\centering 
+\includegraphics[width=\textwidth] 
+{screenshots/live_correlator_results.png} 
+\caption{Live correlation results using firewall and IDS data.} 
+\label{fig:live_correlator} 
+\end{figure} 
 
-\subsection{Interpretation of Results}
+\subsection{Interpretation of Live Results} 
 
-The experiment demonstrates that combining firewall
-and IDS alerts can provide additional context for
-prioritizing suspicious network activity.
 
-However, the dataset was small and synthetic.
-The observed classification accuracy does not
-establish effectiveness against real-world attacks.
-Additional testing with larger datasets and more
-diverse security events would be necessary to
-evaluate false positives, false negatives, and
-real-world performance.
+Unlike the simulated dataset, the live experiment 
+did not produce any high-risk correlated events. Although 
+firewall activity, IDS alerts, and failed SSH authentication
+attempts were observed, no matching IDS alert was generated 
+for the recorded SSH activity within the correlation window. 
 
-\subsection{Automated Testing}
+The single Suricata alert was associated with DHCP hostname 
+activity rather than SSH authentication attempts. Consequently, 
+the correlator identified security-relevant activity but did not 
+generate a high-risk correlation. 
 
-Six automated tests were conducted using Python's
-unittest framework to verify the classification logic
-and the 60-second correlation threshold.
-
-\begin{table}[htbp]
-\centering
-\caption{Automated test results}
-\label{tab:automated_tests}
-\begin{tabular}{lcc}
-\hline
-Test Scenario & Expected Risk & Result \\
-\hline
-Normal activity & Low & Pass \\
-Firewall-only alert & Medium & Pass \\
-IDS-only alert & Medium & Pass \\
-Correlated alerts & High & Pass \\
-Exactly 60 seconds & High & Pass \\
-Outside time window & Medium & Pass \\
-\hline
-\end{tabular}
-\end{table}
-
-All six automated tests passed successfully.
-The boundary tests confirmed that alerts separated
-by exactly 60 seconds were correlated, while alerts
-separated by 61 seconds were not.
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]
-{screenshots/02_automated_test_results.png}
-\caption{Successful automated testing in Kali Linux.}
-\label{fig:automated_tests}
-\end{figure}
-
-These results confirm that the prototype behaves
-according to its defined classification rules.
-They do not establish real-world intrusion
-detection accuracy.
+These findings demonstrate that log correlation depends not only 
+on the correlation algorithm but also on the quality and coverage 
+of the underlying security alerts. Correlation cannot identify relationships 
+that are not present in the available security data.
