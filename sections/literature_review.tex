@@ -115,29 +115,50 @@ designed to assist administrators by grouping related
 security information and highlighting potentially
 important activity.
 
-Research on alert correlation has proposed a variety of approaches 
-for connecting related security events. Julisch~\cite{julisch2003clustering} 
-examined alarm clustering techniques to reduce analyst workload, while
-Valeur et al.~\cite{valeurl2004comprehensive} 
-introduced methods for correlating IDS alerts into higher-level attack 
-scenarios. Sadoddin and Ghorbani~\cite{sadoddin2006alert} surveyed alert 
-correlation frameworks and identified multiple approaches for connecting related
-security events. More recently, Kotenko et al.~\cite{kotenko2022} reviewed a broad
-range of event-correlation methods including similarity-based and attack-sequence
-approaches. Almulhem~\cite{almulhem2017correlation} further demonstrated how 
-security-event correlation can improve the analysis of network monitoring data.
+Research on alert correlation has proposed a variety
+of approaches for connecting related security events.
+Julisch\~\cite{julisch2003clustering} focused on alarm
+clustering techniques that group similar alerts
+together in order to reduce analyst workload and
+prioritize investigation efforts. Valeur
+et al.\~\cite{valeurl2004comprehensive} proposed more
+advanced correlation methods that reconstruct
+higher-level attack scenarios from multiple IDS
+alerts. Sadoddin and
+Ghorbani\~\cite{sadoddin2006alert} surveyed numerous
+correlation frameworks and classified approaches
+according to how they connect and interpret related
+security events.
 
-The approach proposed in this project differs from
-enterprise SIEM and security orchestration platforms
-because it focuses on a lightweight educational
-prototype. Rather than implementing advanced
-correlation algorithms, the prototype uses a rule-
-based approach that compares source IP addresses and
-timestamps within a configurable correlation window.
-Although simpler than enterprise platforms such as
-Wazuh, the implementation demonstrates the core
-principles of multi-source event correlation and
-security alert prioritization.
+More recently, Kotenko et al.\~\cite{kotenko2022}
+reviewed a broad range of event-correlation methods,
+including similarity-based, knowledge-based, and
+attack-sequence approaches. Almulhem\~\cite
+{almulhem2017correlation} demonstrated how security-
+event correlation can improve the analysis of network
+monitoring data and support incident investigation.
+
+Unlike these approaches, the prototype developed in
+this project does not attempt to reconstruct attack
+graphs, cluster large volumes of alerts, or apply
+complex analytical models. Instead, it uses a simple
+rule-based approach that correlates firewall and IDS
+events using shared source IP addresses and a fixed
+60-second time window. This design was selected to
+provide a lightweight implementation suitable for
+small campus environments and educational use.
+
+Wazuh provides centralized log management, endpoint
+monitoring, file-integrity monitoring, alert
+correlation, and security-event management across
+multiple systems. In contrast, the prototype
+developed in this project focuses specifically on
+demonstrating firewall-and-IDS correlation through a
+small Python-based implementation. While Wazuh offers
+substantially broader monitoring and management
+capabilities, the proposed prototype provides a
+simpler environment for demonstrating the principles
+of event correlation and risk classification.
 
 \subsection{Research Gap}
 
