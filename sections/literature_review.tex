@@ -167,10 +167,23 @@ defense-in-depth architectures, and centralized security event correlation. Each
 contributes to network protection, but examining the output of individual security systems
 separately can make it difficult to recognize relationships between related events.
 
-Research on security event correlation includes advanced approaches designed to analyze large
-volumes of information and identify complex attack sequences. However, smaller environments 
-may have limited technical resources and may not require the complexity of large-scale security management platforms.
-
+Research on security event correlation includes
+advanced approaches designed to analyze large
+volumes of information and identify complex attack
+sequences. Julisch\~\cite{julisch2003clustering}
+focused on reducing large numbers of alerts through
+clustering techniques, while Valeur
+et al.\~\cite{valeurl2004comprehensive} proposed
+methods for reconstructing attack scenarios from IDS
+alerts. Sadoddin and
+Ghorbani\~\cite{sadoddin2006alert} surveyed multiple
+correlation frameworks, and Kotenko
+et al.\~\cite{kotenko2022} reviewed modern event-
+correlation methods across a broad body of research.
+However, smaller environments may have limited
+technical resources and may not require the
+complexity of large-scale security management
+platforms.
 This project addresses this practical consideration by developing a lightweight approach that 
 combines simulated firewall and intrusion detection logs through centralized correlation. 
 Rather than introducing a complex detection algorithm, the prototype uses shared source IP
