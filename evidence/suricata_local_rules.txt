@@ -1,0 +1,1 @@
+alert tcp any any -> $HOME_NET 22 (msg:"MAC237 Repeated SSH Connection Attempts"; flags:S; flow:stateless,to_server; detection_filter:track by_src, count 5, seconds 10; sid:1000237; rev:1;)

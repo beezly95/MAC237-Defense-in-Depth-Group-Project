@@ -1,5 +1,5 @@
 
-\section{Discussion}
+\section{Discussion}\label{sec:discussion}
 
 \subsection{Interpretation of Experimental Results}
 
@@ -97,9 +97,7 @@ algorithm but also on the availability of relevant security alerts. Although fir
 failed SSH authentication attempts were observed, the IDS did not generate a corresponding SSH-related 
 alert that could be correlated within the defined time window.
 
-The only Suricata alert observed during testing was associated with DHCP hostname
-activity rather than the recorded SSH authentication failures.
-As a result, no high-risk correlated events were generated during the live evaluation.
+During the initial live evaluation, the only Suricata alert was associated with DHCP hostname activity rather than the recorded SSH authentication failures. Consequently, no HIGH classification was generated during that experiment. However, the subsequent controlled live experiment successfully produced a HIGH classification by correlating 20 firewall alerts and 30 Suricata IDS alerts from the same source IP address. This result demonstrates the importance of IDS rule configuration and sensor coverage in supporting effective event correlation.
 
 These findings illustrate an important limitation of event-correlation systems. Correlation 
 can only identify relationships that exist within the available security data. If suspicious 
