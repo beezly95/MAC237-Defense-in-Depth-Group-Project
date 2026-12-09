@@ -44,6 +44,16 @@ quality of their detection rules, signatures, monitoring coverage, and configura
 generate false positives, which occur when legitimate activity is incorrectly identified as suspicious.
 They may also fail to identify activity that does not match their existing detection capabilities.
 
+Spathoulas and Katsikas\~\cite{spathoulas2010falsepositives}
+examined methods for reducing false positives in
+intrusion detection systems. Their work highlights
+the importance of carefully interpreting IDS alerts
+because not every generated alert represents a
+confirmed security incident. This consideration is
+relevant to the present study because firewall and
+IDS events are evaluated together before risk levels
+are assigned.
+
 These limitations demonstrate why intrusion detection should not be treated as a complete security 
 solution on its own. Combining IDS alerts with firewall records can provide additional context and
 help security administrators understand network activity more effectively.
