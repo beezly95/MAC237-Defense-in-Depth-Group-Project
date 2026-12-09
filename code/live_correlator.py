@@ -1,6 +1,9 @@
 import csv
+import subprocess
 from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
+from parse_live_logs import parse_firewall, parse_suricata
 
 BASE_DIR = Path(__file__).resolve().parent
 TIME_WINDOW = 60
@@ -71,6 +74,20 @@ def correlate_logs(firewall_logs, ids_logs):
 
 
 if __name__ == "__main__":
-    firewall_logs = load_logs("live_firewall_logs.csv")
-    ids_logs = load_logs("live_ids_logs.csv")
+    local_tz = ZoneInfo("America/New_York")
+
+    firewall_text = subprocess.check_output(
+        ["sudo", "journalctl", "-k", "-o",
+         "short-iso", "--no-pager"],
+        text=True
+    )
+
+    ids_text = subprocess.check_output(
+        ["sudo", "cat", "/var/log/suricata/fast.log"],
+        text=True
+    )
+
+    firewall_logs = parse_firewall(firewall_text)
+    ids_logs = parse_suricata(ids_text, local_tz)
+
     correlate_logs(firewall_logs, ids_logs)
