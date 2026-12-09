@@ -1,4 +1,4 @@
-\section{Experimental Results} 
+\section{Experimental Results}\label{sec:results} 
 
 \subsection{Simulated Validation Results} 
 
@@ -40,7 +40,7 @@ Outside time window & Medium & Pass \\
 \end{tabular} 
 \end{table} 
 
-All six automated tests passed successfully. Boundary testing confirmed that alerts separated by exactly 60 seconds were correlated, while alerts separated by 61 seconds were not. 
+All six automated tests passed successfully, as shown in Fig.~\ref{fig:automated_tests}. Boundary testing confirmed that alerts separated by exactly 60 seconds were correlated, while alerts separated by 61 seconds were not. 
 
 \begin{figure}[htbp] 
 \centering 
@@ -56,7 +56,7 @@ The live experiment produced 1,007 firewall log entries, one Suricata alert, and
 
 \begin{table}[htbp] 
 \centering 
-\caption{Live experimental results} 
+\caption{Initial live experimental results} 
 \label{tab:live_results} \begin{tabular}{lc} 
 \hline 
 Metric & Value \\ 
@@ -77,14 +77,14 @@ received medium-risk classifications rather than high-risk classifications.
 \centering 
 \includegraphics[width=\textwidth] 
 {screenshots/live_correlator_results.png} 
-\caption{Live correlation results using firewall and IDS data.} 
+\caption{Follow-up live correlation results demonstrating a HIGH classification using firewall and Suricata IDS alerts.}
 \label{fig:live_correlator} 
 \end{figure} 
 
 \subsection{Interpretation of Live Results} 
 
 
-Unlike the simulated dataset, the live experiment 
+Unlike the simulated dataset, the initial live experiment 
 did not produce any high-risk correlated events. Although 
 firewall activity, IDS alerts, and failed SSH authentication
 attempts were observed, no matching IDS alert was generated 
@@ -99,3 +99,26 @@ These findings demonstrate that log correlation depends not only
 on the correlation algorithm but also on the quality and coverage 
 of the underlying security alerts. Correlation cannot identify relationships 
 that are not present in the available security data.
+
+\subsection{Controlled Hydra authentication test}
+The additional live test recorded two firewall LOG entries, one failed password attempt, eight SSH journal entries and no Suricata fast-log alerts in the tested minute. No successful authentication occurred. The manually normalized firewall records and empty IDS input yielded MEDIUM at 60 seconds. This is a missed HIGH classification, not an absence of all monitoring evidence. The test was a single failed attempt, not a sustained brute-force workload.
+\subsection{Follow-up live correlation experiment}
+A follow-up live experiment generated 20 firewall alerts and
+30 Suricata IDS alerts from the Ubuntu source IP address
+(192.168.172.129). Figure~\ref{fig:live_correlator} shows that
+the updated correlator classified this source as HIGH.
+This experiment was conducted separately from the initial
+evaluation presented in Table~\ref{tab:metrics}.
+\subsection{Source-level detection evaluation}
+\begin{table}[htbp]\centering
+\caption{Initial source-level classifications at the HIGH threshold}\label{tab:metrics}
+\begin{tabular}{lrrr}\hline Source label & Total & HIGH & MEDIUM\\\hline
+Test activity & 1 & 0 & 1\\ Benign DHCP & 1 & 0 & 1\\\hline\end{tabular}\end{table}
+Table~\ref{tab:metrics} shows one missed test source at the HIGH threshold and no benign HIGH classifications. Both sources were flagged MEDIUM, including the benign informational DHCP alert. Nmap and SSH activity shared the same test source; these counts must not be interpreted as independent attack trials.
+\subsection{Correlation-window sensitivity}
+\begin{table}[htbp]\centering\caption{Replay of original live records}\label{tab:windows}
+\begin{tabular}{rlll}\hline Window (s)& Kali source & Ubuntu source & HIGH count\\\hline
+30 & MEDIUM & MEDIUM & 0\\60 & MEDIUM & MEDIUM & 0\\120 & MEDIUM & MEDIUM & 0\\300 & MEDIUM & MEDIUM & 0\\\hline\end{tabular}\end{table}
+Table~\ref{tab:windows} shows unchanged classifications because the firewall and IDS records had different source addresses. This dataset cannot establish an optimal window.
+\subsection{Simulated shared-address evaluation}
+Two unrelated synthetic events separated by twenty seconds were classified MEDIUM individually when their source addresses differed. Replacing both addresses with one shared address produced HIGH at 60 seconds. This illustrates a false association under a simplified NAT model, not a measured live NAT deployment. Additional identifiers, such as destination, ports and translation records, may help distinguish sessions.

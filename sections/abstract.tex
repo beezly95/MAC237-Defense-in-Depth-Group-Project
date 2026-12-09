@@ -2,11 +2,11 @@
 
 Small campus networks face cybersecurity challenges that require effective monitoring and protection across multiple security layers. Traditional security mechanisms, such as firewalls and intrusion detection systems, provide valuable information about network activity but may generate alerts independently, making it difficult to identify related security events.
 
-This study proposes a defense-in-depth security architecture that combines firewall monitoring, intrusion detection, and centralized log correlation. A lightweight Python-based prototype was developed and evaluated in a controlled Kali Linux virtual environment using simulated firewall and intrusion detection system logs. The prototype correlates security events using source IP addresses and a 60-second time window to classify network activity into low, medium, and high-risk categories.
+This study proposes a defense-in-depth security architecture that combines firewall monitoring, intrusion detection, and centralized log correlation. A lightweight Python-based prototype was developed and evaluated in a controlled Kali Linux virtual environment using synthetic records and live firewall and IDS logs. The prototype correlates security events using source IP addresses and a 60-second time window to classify network activity into low, medium, and high-risk categories.
 
 Experimental results showed that all four predefined scenarios received their expected risk classifications. Additionally, six automated tests passed successfully, including tests of the correlation time threshold.
 
-The findings demonstrate the potential of combining information from multiple security layers to support alert prioritization. However, the limited synthetic dataset does not establish real-world detection effectiveness. Future research should evaluate the proposed architecture using larger datasets and live network environments.
+The findings demonstrate the potential of combining information from multiple security layers to support alert prioritization. Initial live Nmap and controlled Hydra activity produced no HIGH classification; one benign DHCP source was flagged MEDIUM. A subsequent controlled live experiment produced a HIGH classification by correlating 20 firewall alerts and 30 Suricata IDS alerts from the same source. Four time windows yielded identical live classifications, while a simulated shared NAT address caused a false HIGH association. The small sample does not establish operational detection effectiveness.
 
 \keywords{Defense in depth \and Network security
 \and Intrusion detection \and Log correlation
