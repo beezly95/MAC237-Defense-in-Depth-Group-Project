@@ -102,6 +102,16 @@ approaches for connecting security events, including similarity-based methods, a
 analysis, and other correlation techniques. The review demonstrates the importance of identifying
 relationships between security alerts to improve the understanding of potential multi-stage attacks.
 
+Elshoush and Osman\~\cite{elshoush2011alertcorrelation}
+surveyed alert-correlation approaches used in
+collaborative intrusion-detection systems. Their work
+emphasizes the importance of combining information
+from multiple detection mechanisms because individual
+security tools may provide only a partial view of
+network activity. This supports the use of both
+firewall and IDS records as complementary sources of
+security information in the proposed architecture.
+
 Although advanced correlation systems can use complex algorithms and large datasets, simpler rule-based
 approaches can also be useful in smaller environments. For example, events can be grouped according to
 shared source IP addresses and their occurrence within a defined time interval. This makes it possible
@@ -147,6 +157,32 @@ investigation. More recently, Kotenko et al.~\cite{kotenko2022}
 reviewed a broad range of event-correlation methods,
 including similarity-based, knowledge-based, and
 attack-sequence approaches.
+
+Other researchers have examined how correlated alerts
+can be prioritized and analyzed after correlation has
+occurred. Tabia and Leray~\cite{tabia2011severeattack}
+proposed a probabilistic approach for predicting
+severe attacks while balancing false-alarm rates.
+Shittu et al.~\cite{shittu2015alertprioritisation}
+developed a post-correlation framework that applies
+alert prioritization and clustering techniques to
+help security analysts focus on the most significant
+events. These approaches extend beyond basic
+correlation by performing additional analysis on
+groups of related alerts.
+
+Landauer et al.~\cite{landauer2022alertflooding}
+investigated alert aggregation techniques designed
+to reduce large volumes of security alerts through
+grouping and similarity analysis. Their work uses
+machine-learning-supported aggregation methods to
+reduce the number of alerts requiring human review.
+Unlike this approach, the prototype developed in the
+present study uses a deterministic rule-based method
+based on source IP addresses and a fixed 60-second
+time window. This simpler approach was selected for
+ease of implementation and transparency in a small
+educational environment.
 
 Unlike these approaches, the prototype developed in
 this project does not attempt to reconstruct attack
