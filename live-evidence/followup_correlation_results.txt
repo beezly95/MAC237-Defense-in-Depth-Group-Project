@@ -1,0 +1,26 @@
+=======================================================
+MAC237 - Defense-in-Depth Security Tool
+=======================================================
+
+Source IP: 0.0.0.0
+Firewall alerts: 0
+IDS alerts: 6
+Risk level: MEDIUM - Uncorrelated security alerts
+
+Source IP: 192.168.157.128
+Firewall alerts: 0
+IDS alerts: 6
+Risk level: MEDIUM - Uncorrelated security alerts
+
+Source IP: 192.168.172.128
+Firewall alerts: 0
+IDS alerts: 24
+Risk level: MEDIUM - Uncorrelated security alerts
+
+Source IP: 192.168.172.129
+Firewall alerts: 20
+IDS alerts: 30
+Risk level: HIGH - Correlated security alerts
+
+Analysis complete.
+=======================================================
