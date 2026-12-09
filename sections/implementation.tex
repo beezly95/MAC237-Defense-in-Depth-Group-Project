@@ -40,8 +40,7 @@ address, and an action or alert type.
 
 For the simulated dataset, firewall records marked as BLOCK are treated as security alerts. For the live experiments, firewall records marked as LOG represent observed TCP connection attempts rather than blocked connections. IDS records containing an alert other than NONE are treated as security alerts in both environments. SSH authentication logs provide additional evidence of failed login attempts and are examined separately from the automated firewall and IDS correlation process.
 
-The updated implementation incorporates automated parsing of collectedfirewall and Suricata logs into normalized records for correlation.The firewall logging configuration records TCP connection attempts,while a custom Suricata rule detects repeated SSH connection attempts.These configurations provide complementary security observations for evaluating cross-source event correlation within the isolated laboratory
-environment.
+The updated implementation incorporates automated parsing of collected firewall and Suricata logs into normalized records for correlation. The firewall logging configuration records TCP connection attempts, while a custom Suricata rule detects repeated SSH connection attempts. These configurations provide complementary security observations for evaluating cross-source event correlation within the isolated laboratory environment.
 
 The program groups these records by source IP address
 before performing correlation.
